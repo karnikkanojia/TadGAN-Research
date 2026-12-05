@@ -3,7 +3,6 @@ import numpy as np
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import MinMaxScaler
 from mlprimitives.custom.timeseries_preprocessing import rolling_window_sequences
-from orion.primitives.timeseries_preprocessing import slice_array_by_dims
 
 import math
 
@@ -51,7 +50,7 @@ class TadGANDataLoader(tf.keras.utils.Sequence):
 
 if __name__ == "__main__":
     import pandas as pd
-    data = pd.read_csv('540821.csv', usecols=['Date', 'No. of Trades'], parse_dates=['Date'])
+    data = pd.read_csv('data/540821.csv', usecols=['Date', 'No. of Trades'], parse_dates=['Date'])
     data.rename(columns={'No. of Trades': 'value', 'Date': 'timestamp'}, inplace=True)
     data.timestamp = (data.timestamp - pd.Timestamp("1970-01-01")) // pd.Timedelta("1s")
     data.head()
