@@ -76,7 +76,7 @@ def plot_error(X):
             i+=1
         else:
             ax1 = plt.subplot(gs1[i])
-            t = range(len(line))
+            t = range(len(x))
             ax1.plot(t, x, color='tab:red')
 
         i+=1
@@ -88,7 +88,7 @@ def plot_error(X):
     plt.show()
 
 
-def plot(dfs, title, anomalies=[]):
+def plot(dfs, title, anomalies=None):
     """ Line plot for time series.
     
     This function plots time series and highlights anomalous regions.
@@ -102,7 +102,9 @@ def plot(dfs, title, anomalies=[]):
     if isinstance(dfs, pd.DataFrame):
         dfs = [dfs]
         
-    if not isinstance(anomalies, list):
+    if anomalies is None:
+        anomalies = []
+    elif not isinstance(anomalies, list):
         anomalies = [anomalies]
         
     df = dfs[0]
